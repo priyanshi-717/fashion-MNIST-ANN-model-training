@@ -1,0 +1,1 @@
+# fashion-MNIST-ANN-model-training
