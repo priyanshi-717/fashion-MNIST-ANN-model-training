@@ -21,7 +21,12 @@ torch.manual_seed(42)
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device:{device}")
+# Load Fashion MNIST from Keras
+(X_train_raw, y_train_raw), (X_test_raw, y_test_raw) = tf.keras.datasets.fashion_mnist.load_data()
 
+# Reshape and merge to recreate the (60000, 785) structure (label column first, then 784 pixel values)
+X_flat = X_train_raw.reshape(60000, 784)
+df = pd.DataFrame(np.hstack((y_train_raw.reshape(-1, 1), X_flat)))
 df.shape
 
 X = df.iloc[:,1:].values
